@@ -1,6 +1,6 @@
 # girls night out
 
-a questionnaire you can send around. you click through it a page at a time, and each
+a questionnaire about beauty, style and nightlife you can send around. you click through it a page at a time, and each
 page shows what everyone else said — under their alias, never their name:
 
 - **cover** — the title, "talk to me girl", and a note that answers are shown on screen
@@ -10,12 +10,14 @@ page shows what everyone else said — under their alias, never their name:
 - **what's your craziest experience at a club?** — open ended. the ↑ button sends your
   answer into the pink sky where it joins the others as a floating bubble; a separate
   next page button moves you on
-- **what was your most memorable rave experience?** — same, its own page of bubbles
-- **how would you describe your going out style?** — y2k, streetwear, baddie, girly, alt,
+- **what's the one song they must play?** — a word cloud; repeated songs grow and carry a
+  count, yours outlined in white
+- **what was your most memorable rave experience?** — open ended, its own page of bubbles
+- **how would you describe your style?** — y2k, streetwear, baddie, girly, alt,
   clean girl, rave bae, disco, glam, other. the number on the right is how many people
   said it
 - **last question — when is the party over?** — one pick from six
-- **thank you** — "i may be in touch to chitchat more"
+- **thank you** — "i may be in touch to chat further"
 
 the title lettering is gothic chrome, no outline. the background carries
 drifting pastel clouds, twinkling sparkles, and a trail of hot pink stars that follows the
