@@ -1,13 +1,21 @@
 # night out vibe check
 
-a one-page questionnaire you can send around. three questions:
+a questionnaire you can send around. you click through it a page at a time, and each
+page shows what everyone else said:
 
-- **01 — how would you describe your nights out in one word?** → live word cloud, words grow as more people say them
-- **02 — what's your craziest rave experience?** → open-ended answers shown as bubbles
-- **03 — how would you describe your style?** → multi-select poll (y2k, streetwear, baddie, girly, fairy, alt, clean girl, other) shown as bars
+- **cover** — the title and a start button
+- **01 word cloud** — how would you describe your nights out in one word? the cloud fills
+  the screen and your word joins it as you type; repeated words grow
+- **02 the poll** — how would you describe your style? y2k, streetwear, baddie, girly,
+  fairy, alt, clean girl, other. tap the rows; the number on the right is how many people
+  said it
+- **03 open ended** — what's your craziest rave experience? everyone's answers drift around
+  the screen as bubbles, yours ringed in gold
+- **04 who you are** — name, email and instagram, so you always know who said what
+- **05 thank you** — "i'll be reaching out"
 
-everyone gives a name, email and instagram first, so you always know who said what.
-answers appear the second they're sent. everything is lowercase on purpose.
+answers are held on the device while you click through and saved once, on send, so nothing
+reloads mid-flow. everything is lowercase on purpose.
 
 the whole site is one file: `index.html`. no build step, no dependencies.
 
