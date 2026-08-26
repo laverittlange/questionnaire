@@ -273,33 +273,14 @@ th{font-size:11px;letter-spacing:.14em;color:#9c2b6b;font-weight:600}
   var artifactNs = null, usingArtifact = false, mineId = null, sent = false;
 
   /* ---------- chrome lettering (gothic + drips) ---------- */
-  function rnd(seed){ var v = seed; return function(){ v = (v * 1103515245 + 12345) & 0x7fffffff; return v / 0x7fffffff; }; }
-  function dripShapes(vbW, base, size, seed){
-    var r = rnd(seed), out = [], x = size * 0.12,
-        wmin = size*0.055, wmax = size*0.10, lmin = size*0.06, lmax = size*0.32,
-        gmin = size*0.14, gvar = size*0.35, up = size*0.32;
-    while(x < vbW - wmax){
-      var w = wmin + r()*(wmax-wmin), len = lmin + r()*(lmax-lmin);
-      out.push('<rect x="'+x.toFixed(1)+'" y="'+(base-up).toFixed(1)+'" width="'+w.toFixed(1)+
-               '" height="'+(up+len).toFixed(1)+'" rx="'+(w/2).toFixed(1)+'"/>');
-      out.push('<circle cx="'+(x+w/2).toFixed(1)+'" cy="'+(base+len).toFixed(1)+'" r="'+(w*0.66).toFixed(1)+'"/>');
-      x += w + gmin + r()*gvar;
-    }
-    return out.join("");
-  }
-  // one line of gothic chrome lettering with paint running off the bottom
-  function chromeSvg(id, text, vbW, base, size, seed){
-    var lift = size * 0.32, drop = base + size * 0.42;
+  // one line of gothic chrome lettering
+  function chromeSvg(id, text, vbW, base, size){
     return '<defs>'+
       '<linearGradient id="cg'+id+'" x1="0" y1="0" x2="0" y2="1">'+
         '<stop offset="0%" stop-color="#fff2fb"/><stop offset="20%" stop-color="#ff9ed6"/>'+
         '<stop offset="40%" stop-color="#b41474"/><stop offset="50%" stop-color="#330426"/>'+
         '<stop offset="62%" stop-color="#d62a8e"/><stop offset="80%" stop-color="#ffc2e6"/>'+
         '<stop offset="100%" stop-color="#5c063c"/>'+
-      '</linearGradient>'+
-      '<linearGradient id="dg'+id+'" x1="0" y1="'+(base-lift)+'" x2="0" y2="'+drop+'" gradientUnits="userSpaceOnUse">'+
-        '<stop offset="0%" stop-color="#c31d80"/><stop offset="45%" stop-color="#a4106a"/>'+
-        '<stop offset="100%" stop-color="#7a0a4d"/>'+
       '</linearGradient>'+
       '<filter id="cf'+id+'" x="-20%" y="-45%" width="140%" height="220%">'+
         '<feGaussianBlur in="SourceAlpha" stdDeviation="'+(size*0.032).toFixed(2)+'" result="bl"/>'+
@@ -310,17 +291,7 @@ th{font-size:11px;letter-spacing:.14em;color:#9c2b6b;font-weight:600}
         '<feComposite in="SourceGraphic" in2="spc" operator="arithmetic" k1="0" k2="1" k3="1" k4="0"/>'+
         '<feDropShadow dx="0" dy="'+(size*0.07).toFixed(1)+'" stdDeviation="'+(size*0.07).toFixed(1)+'" flood-color="#6b0742" flood-opacity="0.45"/>'+
       '</filter>'+
-      '<filter id="mf'+id+'" x="-10%" y="-20%" width="120%" height="340%">'+
-        '<feMorphology in="SourceAlpha" operator="dilate" radius="1 '+(size*0.4).toFixed(0)+'" result="d"/>'+
-        '<feFlood flood-color="#ffffff" result="w"/>'+
-        '<feComposite in="w" in2="d" operator="in"/>'+
-      '</filter>'+
-      '<mask id="dm'+id+'">'+
-        '<text filter="url(#mf'+id+')" x="'+(vbW/2)+'" y="'+base+'" font-size="'+size+'" '+
-          'font-family="Pirata One, serif" text-anchor="middle" fill="#ffffff">'+text+'</text>'+
-      '</mask>'+
     '</defs>'+
-    '<g mask="url(#dm'+id+')" fill="url(#dg'+id+')">'+dripShapes(vbW, base, size, seed)+'</g>'+
     '<g filter="url(#cf'+id+')" font-family="Pirata One, serif" text-anchor="middle" fill="url(#cg'+id+')">'+
       '<text x="'+(vbW/2)+'" y="'+base+'" font-size="'+size+'">'+text+'</text>'+
     '</g>';
@@ -353,8 +324,8 @@ th{font-size:11px;letter-spacing:.14em;color:#9c2b6b;font-weight:600}
   '<header class="topbar" id="topbar" hidden>',
     '<div class="left">',
       '<button class="backBtn" id="back" aria-label="previous page">←</button>',
-      '<svg class="markSvg" viewBox="0 0 620 96" role="img" aria-label="girls night out">',
-        chromeSvg("m", "girls night out", 620, 60, 60, 21),
+      '<svg class="markSvg" viewBox="0 0 620 80" role="img" aria-label="girls night out">',
+        chromeSvg("m", "girls night out", 620, 58, 60),
       '</svg>',
     '</div>',
     '<div class="dots" id="dots"></div>',
@@ -363,8 +334,8 @@ th{font-size:11px;letter-spacing:.14em;color:#9c2b6b;font-weight:600}
   '<div class="pages" id="pages">',
 
     '<section class="page cover" data-p="cover">',
-      '<svg class="titleSvg" viewBox="0 0 1100 232" role="img" aria-label="girls night out">',
-        chromeSvg("t", "girls night out", 1100, 152, 166, 3),
+      '<svg class="titleSvg" viewBox="0 0 1100 205" role="img" aria-label="girls night out">',
+        chromeSvg("t", "girls night out", 1100, 150, 166),
       '</svg>',
       '<p class="tagline">talk to me girl</p>',
       '<p class="anon">answers will be displayed on screen and remain anonymous</p>',
@@ -412,8 +383,8 @@ th{font-size:11px;letter-spacing:.14em;color:#9c2b6b;font-weight:600}
 
     '<section class="page" data-p="thanks">',
       '<div class="stage"><div class="thanks">',
-        '<svg class="thanksSvg" viewBox="0 0 620 196" role="img" aria-label="you’re in">',
-          chromeSvg("k", "you’re in", 620, 132, 152, 9),
+        '<svg class="thanksSvg" viewBox="0 0 620 182" role="img" aria-label="you’re in">',
+          chromeSvg("k", "you’re in", 620, 128, 152),
         '</svg>',
         '<p class="strong" id="thanksLine">thank you — i may be in touch to chitchat more</p>',
         '<p id="thanksSub"></p>',

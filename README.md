@@ -17,8 +17,7 @@ page shows what everyone else said — under their alias, never their name:
 - **last question — when is the party over?** — one pick from six
 - **thank you** — "i may be in touch to chitchat more"
 
-the title lettering is gothic chrome with paint running off the bottom of the letters —
-the drips are generated shapes masked to hang only under the glyphs. the background carries
+the title lettering is gothic chrome, no outline. the background carries
 drifting pastel clouds, twinkling sparkles, and a trail of hot pink stars that follows the
 cursor. answers are held on the device while you click through and saved once, on finish,
 so nothing reloads mid-flow. everything is lowercase on purpose.
