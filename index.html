@@ -6,7 +6,7 @@
 <title>night out vibe check</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Chakra+Petch:wght@400;500;600&family=Outfit:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Chakra+Petch:wght@400;500;600&family=Outfit:wght@300;400;500;600&family=Pirata+One&display=swap">
 <style id="app-style">
 :root{
   --candy:#f6cfe4; --lilac:#c9b6f7; --peach:#ffd7ae; --cream:#fff6ef;
@@ -208,27 +208,28 @@ footer{text-align:center;font-size:12px;color:#a3628b;letter-spacing:.1em;displa
 '<main class="wrap">',
   '<header class="hero">',
     '<p class="eyebrow">✦ the group chat questionnaire ✦</p>',
-    '<svg class="titleSvg" viewBox="0 0 620 300" role="img" aria-label="night out vibe check">',
+    '<svg class="titleSvg" viewBox="0 0 620 262" role="img" aria-label="night out vibe check">',
       '<defs>',
-        '<linearGradient id="goldg" x1="0" y1="0" x2="0" y2="1">',
-          '<stop offset="0%" stop-color="#fffbe6"/><stop offset="30%" stop-color="#f7dd9b"/>',
-          '<stop offset="48%" stop-color="#e0ac48"/><stop offset="62%" stop-color="#b7801f"/>',
-          '<stop offset="80%" stop-color="#f0cd7a"/><stop offset="100%" stop-color="#9c6a1b"/>',
+        '<linearGradient id="chromeg" x1="0" y1="0" x2="0" y2="1">',
+          '<stop offset="0%" stop-color="#fff2fb"/><stop offset="20%" stop-color="#ff9ed6"/>',
+          '<stop offset="40%" stop-color="#b41474"/><stop offset="50%" stop-color="#330426"/>',
+          '<stop offset="62%" stop-color="#d62a8e"/><stop offset="80%" stop-color="#ffc2e6"/>',
+          '<stop offset="100%" stop-color="#5c063c"/>',
         '</linearGradient>',
-        '<filter id="balloon" x="-30%" y="-40%" width="160%" height="190%">',
-          '<feGaussianBlur in="SourceAlpha" stdDeviation="7" result="bl"/>',
-          '<feSpecularLighting in="bl" surfaceScale="7" specularConstant="1.05" specularExponent="26" lighting-color="#fffdf2" result="sp">',
-            '<fePointLight x="150" y="-140" z="260"/>',
+        '<filter id="liquid" x="-25%" y="-45%" width="150%" height="200%">',
+          '<feGaussianBlur in="SourceAlpha" stdDeviation="3.5" result="bl"/>',
+          '<feSpecularLighting in="bl" surfaceScale="6" specularConstant="1.3" specularExponent="36" lighting-color="#ffffff" result="sp">',
+            '<fePointLight x="170" y="-130" z="230"/>',
           '</feSpecularLighting>',
           '<feComposite in="sp" in2="SourceAlpha" operator="in" result="spc"/>',
           '<feComposite in="SourceGraphic" in2="spc" operator="arithmetic" k1="0" k2="1" k3="1" k4="0" result="lit"/>',
-          '<feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#a8306f" flood-opacity="0.35"/>',
+          '<feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#6b0742" flood-opacity="0.45"/>',
         '</filter>',
       '</defs>',
-      '<g filter="url(#balloon)" font-family="Bagel Fat One, cursive" text-anchor="middle" fill="url(#goldg)" stroke="#7a4d12" stroke-width="2" paint-order="stroke fill">',
-        '<text x="310" y="92" font-size="78">night out</text>',
-        '<text x="310" y="186" font-size="106">vibe</text>',
-        '<text x="310" y="274" font-size="96">check</text>',
+      '<g filter="url(#liquid)" font-family="Pirata One, serif" text-anchor="middle" fill="url(#chromeg)" stroke="#2a0320" stroke-width="1.4" paint-order="stroke fill">',
+        '<text x="310" y="80" font-size="66">night out</text>',
+        '<text x="310" y="168" font-size="92">vibe</text>',
+        '<text x="310" y="250" font-size="92">check</text>',
       '</g>',
     '</svg>',
     '<p class="tagline">three questions about how you party. answers show up in the cloud below the second you send them.</p>',
@@ -473,7 +474,7 @@ footer{text-align:center;font-size:12px;color:#a3628b;letter-spacing:.1em;displa
       '<title>night out vibe check</title>\n'+
       '<link rel="preconnect" href="https://fonts.googleapis.com">\n'+
       '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'+
-      '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Chakra+Petch:wght@400;500;600&family=Outfit:wght@300;400;500;600&display=swap">\n'+
+      '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Chakra+Petch:wght@400;500;600&family=Outfit:wght@300;400;500;600&family=Pirata+One&display=swap">\n'+
       '<style id="app-style">'+css+'<\/style>\n</head>\n<body>\n'+
       '<div id="root"><\/div>\n'+
       '<script id="state" type="application/json">'+data+'<\/script>\n'+
