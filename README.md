@@ -1,24 +1,25 @@
-# night out vibe check
+# girls night out
 
 a questionnaire you can send around. you click through it a page at a time, and each
-page shows what everyone else said:
+page shows what everyone else said — under their alias, never their name:
 
-- **cover** — the title and a start button
-- **01 word cloud** — how would you describe your nights out in one word? the cloud fills
-  the screen and your word joins it as you type; repeated words grow
-- **02 the poll** — how would you describe your style? y2k, streetwear, baddie, girly,
-  fairy, alt, clean girl, other. tap the rows; the number on the right is how many people
-  said it
-- **03 open ended** — what's your craziest rave experience? everyone's answers drift around
-  the screen as bubbles, yours ringed in gold
-- **04 who you are** — name, email and instagram, so you always know who said what
-- **05 thank you** — "i'll be reaching out"
+- **cover** — the title, "talk to me girl", and a note that answers are shown on screen
+  and stay anonymous
+- **who you are** — first and last name, an alter ego (alias), email and instagram. only
+  the alias is ever shown on screen
+- **what's your craziest experience at a club?** — open ended. send your answer and it
+  joins the others as a floating bubble; a separate next button moves you on
+- **what was your most memorable rave experience?** — same, its own page of bubbles
+- **how would you describe your style?** — y2k, streetwear, baddie, girly, alt, clean girl,
+  other. tap the rows; the number on the right is how many people said it
+- **when is the party over?** — single pick from six, same bar-and-count treatment
+- **thank you** — "i'll be reaching out"
 
-answers are held on the device while you click through and saved once, on send, so nothing
-reloads mid-flow. everything is lowercase on purpose.
+the background carries drifting pastel clouds, twinkling sparkles, and a trail of stars
+that follows the cursor. answers are held on the device while you click through and saved
+once, on finish, so nothing reloads mid-flow. everything is lowercase on purpose.
 
 the whole site is one file: `index.html`. no build step, no dependencies.
-
 ## where the answers go
 
 the page tries three things, in this order:
