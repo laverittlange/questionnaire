@@ -5,19 +5,23 @@ page shows what everyone else said — under their alias, never their name:
 
 - **cover** — the title, "talk to me girl", and a note that answers are shown on screen
   and stay anonymous
-- **who you are** — first and last name, an alter ego (alias), email and instagram. only
-  the alias is ever shown on screen
-- **what's your craziest experience at a club?** — open ended. send your answer and it
-  joins the others as a floating bubble; a separate next button moves you on
+- **your deets** — first and last name, an alter ego (alias) and instagram. only the alias
+  is ever shown on screen; empty fields get a dark pink border
+- **what's your craziest experience at a club?** — open ended. the ↑ button sends your
+  answer into the pink sky where it joins the others as a floating bubble; a separate
+  next page button moves you on
 - **what was your most memorable rave experience?** — same, its own page of bubbles
-- **how would you describe your style?** — y2k, streetwear, baddie, girly, alt, clean girl,
-  other. tap the rows; the number on the right is how many people said it
-- **when is the party over?** — single pick from six, same bar-and-count treatment
-- **thank you** — "i'll be reaching out"
+- **how would you describe your going out style?** — y2k, streetwear, baddie, girly, alt,
+  clean girl, rave bae, disco, glam, other. the number on the right is how many people
+  said it
+- **last question — when is the party over?** — one pick from six
+- **thank you** — "i may be in touch to chitchat more"
 
-the background carries drifting pastel clouds, twinkling sparkles, and a trail of stars
-that follows the cursor. answers are held on the device while you click through and saved
-once, on finish, so nothing reloads mid-flow. everything is lowercase on purpose.
+the title lettering is gothic chrome with paint running off the bottom of the letters —
+the drips are generated shapes masked to hang only under the glyphs. the background carries
+drifting pastel clouds, twinkling sparkles, and a trail of hot pink stars that follows the
+cursor. answers are held on the device while you click through and saved once, on finish,
+so nothing reloads mid-flow. everything is lowercase on purpose.
 
 the whole site is one file: `index.html`. no build step, no dependencies.
 ## where the answers go
@@ -54,9 +58,10 @@ the page tries three things, in this order:
 
 ## host view
 
-the `host access` link at the bottom asks for a passcode and then shows every response in a
-table, with **download csv** and **copy csv**. the passcode is `golden` — change `HOST_CODE`
-at the top of the `<script>` in `index.html`.
+there is no host link on the page. add `#host` to the end of the url — e.g.
+`…/artifact/xxxx#host` — and a passcode box appears; the code is `golden`, and it opens a
+table of every response with **download csv** and **copy csv**. change `HOST_CODE` at the
+top of the `<script>` in `index.html` to set a different code.
 
 heads up: the passcode only hides the table. the answers, emails and handles included, are
 part of the page, so anyone technical enough to open view-source can read them. only send the

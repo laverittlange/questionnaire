@@ -6,7 +6,7 @@
 <title>girls night out</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Chakra+Petch:wght@400;500;600&family=Outfit:wght@300;400;500;600&family=Rubik+Wet+Paint&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Chakra+Petch:wght@400;500;600&family=Outfit:wght@300;400;500;600&family=Pirata+One&display=swap">
 <style id="app-style">
 :root{
   --candy:#f6cfe4; --lilac:#c9b6f7; --peach:#ffd7ae;
@@ -56,7 +56,7 @@ body{
 @keyframes bob{0%,100%{margin-top:0}50%{margin-top:-14px}}
 
 .trail{position:fixed;z-index:60;pointer-events:none;transform:translate(-50%,-50%);
-  animation:fall .95s cubic-bezier(.2,.7,.4,1) forwards;filter:drop-shadow(0 1px 4px rgba(255,255,255,.9))}
+  animation:fall .95s cubic-bezier(.2,.7,.4,1) forwards;filter:drop-shadow(0 1px 3px rgba(255,255,255,.75))}
 @keyframes fall{
   0%{opacity:1;transform:translate(-50%,-50%) scale(var(--s,1)) rotate(0deg)}
   100%{opacity:0;transform:translate(calc(-50% + var(--tx,0px)), calc(-50% + 42px)) scale(calc(var(--s,1) * .35)) rotate(120deg)}
@@ -70,7 +70,7 @@ body{
 .topbar{flex:none;height:60px;display:flex;align-items:center;justify-content:space-between;
   padding:0 clamp(14px,4vw,28px);gap:12px}
 .topbar[hidden]{display:none}
-.markSvg{height:34px;width:auto;display:block}
+.markSvg{height:42px;width:auto;display:block}
 .backBtn{border:none;background:rgba(255,255,255,.6);width:34px;height:34px;border-radius:50%;cursor:pointer;
   color:#8a2560;font-size:16px;line-height:1;box-shadow:0 4px 12px rgba(140,50,105,.14);transition:transform .14s,background .16s}
 .backBtn:hover{transform:translateX(-2px);background:#fff}
@@ -182,6 +182,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
   transition:border-color .16s,box-shadow .16s}
 .fields input:focus{border-color:var(--pink);background:#fff;box-shadow:0 0 0 4px rgba(255,47,142,.14)}
 .fields input::placeholder{color:#c58bab}
+.fields input.bad{border-color:#c2178a;border-width:2px;box-shadow:0 0 0 4px rgba(194,23,138,.15)}
 .privacy{margin:2px 0 0;font-size:12px;line-height:1.5;color:var(--plum-soft);text-align:center;
   background:rgba(255,255,255,.5);border-radius:14px;padding:10px 14px}
 .note{margin:0;text-align:center;font-size:14px;min-height:20px;color:#9c2b6b}
@@ -231,7 +232,10 @@ th{font-size:11px;letter-spacing:.14em;color:#9c2b6b;font-weight:600}
     {k:"baddie",     e:"💋"},
     {k:"girly",      e:"🎀"},
     {k:"alt",        e:"🖤"},
-    {k:"clean girl", e:"✨"}
+    {k:"clean girl", e:"✨"},
+    {k:"rave bae",   e:"👽"},
+    {k:"disco",      e:"🪩"},
+    {k:"glam",       e:"💄"}
   ];
   var OVERS = [
     {k:"when the club gets crowded",    e:"🥵"},
@@ -239,7 +243,7 @@ th{font-size:11px;letter-spacing:.14em;color:#9c2b6b;font-weight:600}
     {k:"never, it’s just getting started", e:"🔥"},
     {k:"when i’m not feeling it",       e:"🙃"},
     {k:"when the club closes",          e:"🌅"},
-    {k:"home? don’t know her",          e:"💅"}
+    {k:"over? don’t even know her",     e:"💅"}
   ];
   var OPENS = [
     {key:"club", q:"what’s your craziest experience at a club?"},
@@ -257,7 +261,7 @@ th{font-size:11px;letter-spacing:.14em;color:#9c2b6b;font-weight:600}
     if(r.story && !r.club) r.club = r.story;
   });
 
-  var draft = {name:"", alias:"", email:"", instagram:"",
+  var draft = {name:"", alias:"", instagram:"",
                club:"", clubText:"", rave:"", raveText:"",
                styles:[], styleOther:"", over:""};
   try{
@@ -268,8 +272,24 @@ th{font-size:11px;letter-spacing:.14em;color:#9c2b6b;font-weight:600}
 
   var artifactNs = null, usingArtifact = false, mineId = null, sent = false;
 
-  /* ---------- chrome lettering ---------- */
-  function chromeDefs(id){
+  /* ---------- chrome lettering (gothic + drips) ---------- */
+  function rnd(seed){ var v = seed; return function(){ v = (v * 1103515245 + 12345) & 0x7fffffff; return v / 0x7fffffff; }; }
+  function dripShapes(vbW, base, size, seed){
+    var r = rnd(seed), out = [], x = size * 0.12,
+        wmin = size*0.055, wmax = size*0.10, lmin = size*0.06, lmax = size*0.32,
+        gmin = size*0.14, gvar = size*0.35, up = size*0.32;
+    while(x < vbW - wmax){
+      var w = wmin + r()*(wmax-wmin), len = lmin + r()*(lmax-lmin);
+      out.push('<rect x="'+x.toFixed(1)+'" y="'+(base-up).toFixed(1)+'" width="'+w.toFixed(1)+
+               '" height="'+(up+len).toFixed(1)+'" rx="'+(w/2).toFixed(1)+'"/>');
+      out.push('<circle cx="'+(x+w/2).toFixed(1)+'" cy="'+(base+len).toFixed(1)+'" r="'+(w*0.66).toFixed(1)+'"/>');
+      x += w + gmin + r()*gvar;
+    }
+    return out.join("");
+  }
+  // one line of gothic chrome lettering with paint running off the bottom
+  function chromeSvg(id, text, vbW, base, size, seed){
+    var lift = size * 0.32, drop = base + size * 0.42;
     return '<defs>'+
       '<linearGradient id="cg'+id+'" x1="0" y1="0" x2="0" y2="1">'+
         '<stop offset="0%" stop-color="#fff2fb"/><stop offset="20%" stop-color="#ff9ed6"/>'+
@@ -277,21 +297,33 @@ th{font-size:11px;letter-spacing:.14em;color:#9c2b6b;font-weight:600}
         '<stop offset="62%" stop-color="#d62a8e"/><stop offset="80%" stop-color="#ffc2e6"/>'+
         '<stop offset="100%" stop-color="#5c063c"/>'+
       '</linearGradient>'+
-      '<filter id="cf'+id+'" x="-20%" y="-45%" width="140%" height="200%">'+
-        '<feGaussianBlur in="SourceAlpha" stdDeviation="4" result="bl"/>'+
+      '<linearGradient id="dg'+id+'" x1="0" y1="'+(base-lift)+'" x2="0" y2="'+drop+'" gradientUnits="userSpaceOnUse">'+
+        '<stop offset="0%" stop-color="#c31d80"/><stop offset="45%" stop-color="#a4106a"/>'+
+        '<stop offset="100%" stop-color="#7a0a4d"/>'+
+      '</linearGradient>'+
+      '<filter id="cf'+id+'" x="-20%" y="-45%" width="140%" height="220%">'+
+        '<feGaussianBlur in="SourceAlpha" stdDeviation="'+(size*0.032).toFixed(2)+'" result="bl"/>'+
         '<feSpecularLighting in="bl" surfaceScale="7" specularConstant="1.35" specularExponent="34" lighting-color="#ffffff" result="sp">'+
-          '<fePointLight x="240" y="-150" z="260"/>'+
+          '<fePointLight x="'+(vbW*0.22)+'" y="'+(-size*1.2)+'" z="'+(size*2)+'"/>'+
         '</feSpecularLighting>'+
         '<feComposite in="sp" in2="SourceAlpha" operator="in" result="spc"/>'+
         '<feComposite in="SourceGraphic" in2="spc" operator="arithmetic" k1="0" k2="1" k3="1" k4="0"/>'+
-        '<feDropShadow dx="0" dy="9" stdDeviation="9" flood-color="#6b0742" flood-opacity="0.45"/>'+
+        '<feDropShadow dx="0" dy="'+(size*0.07).toFixed(1)+'" stdDeviation="'+(size*0.07).toFixed(1)+'" flood-color="#6b0742" flood-opacity="0.45"/>'+
       '</filter>'+
-    '</defs>';
-  }
-  function chromeText(id, lines){
-    var g = '<g filter="url(#cf'+id+')" font-family="Rubik Wet Paint, cursive" text-anchor="middle" fill="url(#cg'+id+')">';
-    lines.forEach(function(l){ g += '<text x="'+l.x+'" y="'+l.y+'" font-size="'+l.s+'">'+l.t+'</text>'; });
-    return g + '</g>';
+      '<filter id="mf'+id+'" x="-10%" y="-20%" width="120%" height="340%">'+
+        '<feMorphology in="SourceAlpha" operator="dilate" radius="1 '+(size*0.4).toFixed(0)+'" result="d"/>'+
+        '<feFlood flood-color="#ffffff" result="w"/>'+
+        '<feComposite in="w" in2="d" operator="in"/>'+
+      '</filter>'+
+      '<mask id="dm'+id+'">'+
+        '<text filter="url(#mf'+id+')" x="'+(vbW/2)+'" y="'+base+'" font-size="'+size+'" '+
+          'font-family="Pirata One, serif" text-anchor="middle" fill="#ffffff">'+text+'</text>'+
+      '</mask>'+
+    '</defs>'+
+    '<g mask="url(#dm'+id+')" fill="url(#dg'+id+')">'+dripShapes(vbW, base, size, seed)+'</g>'+
+    '<g filter="url(#cf'+id+')" font-family="Pirata One, serif" text-anchor="middle" fill="url(#cg'+id+')">'+
+      '<text x="'+(vbW/2)+'" y="'+base+'" font-size="'+size+'">'+text+'</text>'+
+    '</g>';
   }
 
   function openPage(o){
@@ -304,8 +336,8 @@ th{font-size:11px;letter-spacing:.14em;color:#9c2b6b;font-weight:600}
           '<button class="post" data-post="'+o.key+'" aria-label="send response">↑</button>'+
         '</div>'+
         '<div class="footrow">'+
-          '<p class="hint" id="hint-'+o.key+'">send it and it joins the others</p>'+
-          '<button class="nextp" data-next>next →</button>'+
+          '<p class="hint" id="hint-'+o.key+'">send it into the pink sky</p>'+
+          '<button class="nextp" data-next>next page →</button>'+
         '</div>'+
       '</div>'+
     '</section>';
@@ -321,8 +353,8 @@ th{font-size:11px;letter-spacing:.14em;color:#9c2b6b;font-weight:600}
   '<header class="topbar" id="topbar" hidden>',
     '<div class="left">',
       '<button class="backBtn" id="back" aria-label="previous page">←</button>',
-      '<svg class="markSvg" viewBox="0 0 460 74" role="img" aria-label="girls night out">',
-        chromeDefs("m"), chromeText("m", [{x:230,y:54,s:44,t:"girls night out"}]),
+      '<svg class="markSvg" viewBox="0 0 620 96" role="img" aria-label="girls night out">',
+        chromeSvg("m", "girls night out", 620, 60, 60, 21),
       '</svg>',
     '</div>',
     '<div class="dots" id="dots"></div>',
@@ -331,28 +363,26 @@ th{font-size:11px;letter-spacing:.14em;color:#9c2b6b;font-weight:600}
   '<div class="pages" id="pages">',
 
     '<section class="page cover" data-p="cover">',
-      '<svg class="titleSvg" viewBox="0 0 1100 210" role="img" aria-label="girls night out">',
-        chromeDefs("t"), chromeText("t", [{x:550,y:150,s:126,t:"girls night out"}]),
+      '<svg class="titleSvg" viewBox="0 0 1100 232" role="img" aria-label="girls night out">',
+        chromeSvg("t", "girls night out", 1100, 152, 166, 3),
       '</svg>',
       '<p class="tagline">talk to me girl</p>',
       '<p class="anon">answers will be displayed on screen and remain anonymous</p>',
       '<button class="send" id="startBtn">start</button>',
-      '<p class="hostbar"><button type="button" class="hostLink">host access</button></p>',
     '</section>',
 
     '<section class="page" data-p="who">',
-      '<div class="qhead"><h2 class="q">so i know who you are</h2></div>',
+      '<div class="qhead"><h2 class="q">your deets</h2></div>',
       '<div class="stage">',
         '<div class="fields">',
           '<label>name<input id="f-name" autocomplete="name" placeholder="first and last"></label>',
-          '<label>your alter ego (alias)<input id="f-alias" autocomplete="off" placeholder="what we’ll call you on screen"></label>',
-          '<label>email<input id="f-email" type="email" autocomplete="email" placeholder="you@email.com"></label>',
+          '<label>your alter ego (alias)<input id="f-alias" autocomplete="off" placeholder="the name that appears on screen"></label>',
           '<label>instagram<input id="f-ig" autocomplete="off" placeholder="@yourhandle"></label>',
-          '<p class="privacy">your email and instagram won’t be shown publicly — only your nickname.</p>',
+          '<p class="privacy">your instagram won’t be shown publicly — only your nickname.</p>',
         '</div>',
       '</div>',
       '<div class="foot">',
-        '<div class="footrow"><p class="note" id="note"></p><button class="nextp" data-next>next →</button></div>',
+        '<div class="footrow"><p class="note" id="note"></p><button class="nextp" data-next>next page →</button></div>',
       '</div>',
     '</section>',
 
@@ -360,19 +390,19 @@ th{font-size:11px;letter-spacing:.14em;color:#9c2b6b;font-weight:600}
     openPage(OPENS[1]),
 
     '<section class="page" data-p="style">',
-      '<div class="qhead"><h2 class="q">how would you describe your style?</h2></div>',
+      '<div class="qhead"><h2 class="q">how would you describe your going out style?</h2></div>',
       '<div class="stage"><div class="rows" id="rows-style"></div></div>',
       '<div class="foot">',
         '<div class="pill">',
           '<input id="f-other" maxlength="40" placeholder="other: say it your way" autocomplete="off" aria-label="other style">',
         '</div>',
-        '<div class="footrow"><p class="hint">pick as many as fit · numbers are how many said it</p>',
-        '<button class="nextp" data-next>next →</button></div>',
+        '<div class="footrow"><p class="hint">pick as many as fit</p>',
+        '<button class="nextp" data-next>next page →</button></div>',
       '</div>',
     '</section>',
 
     '<section class="page" data-p="over">',
-      '<div class="qhead"><h2 class="q">when is the party over?</h2><p class="qsub">(time to go home)</p></div>',
+      '<div class="qhead"><h2 class="q">last question — when is the party over?</h2><p class="qsub">(time to go home)</p></div>',
       '<div class="stage"><div class="rows" id="rows-over"></div></div>',
       '<div class="foot">',
         '<div class="footrow"><p class="note" id="note2"></p>',
@@ -382,14 +412,13 @@ th{font-size:11px;letter-spacing:.14em;color:#9c2b6b;font-weight:600}
 
     '<section class="page" data-p="thanks">',
       '<div class="stage"><div class="thanks">',
-        '<svg class="thanksSvg" viewBox="0 0 620 130" role="img" aria-label="you’re in">',
-          chromeDefs("k"), chromeText("k", [{x:310,y:96,s:86,t:"you’re in"}]),
+        '<svg class="thanksSvg" viewBox="0 0 620 196" role="img" aria-label="you’re in">',
+          chromeSvg("k", "you’re in", 620, 132, 152, 9),
         '</svg>',
-        '<p class="strong" id="thanksLine">thank you — i’ll be reaching out.</p>',
-        '<p id="thanksSub">your answers are up on screen under your alias.</p>',
-        '<p class="center"><button type="button" class="skip" id="seeBtn">see everyone’s answers</button></p>',
+        '<p class="strong" id="thanksLine">thank you — i may be in touch to chitchat more</p>',
+        '<p id="thanksSub"></p>',
       '</div></div>',
-      '<div class="foot"><p class="hostbar"><button type="button" class="hostLink">host access</button></p></div>',
+      '<div class="foot"></div>',
     '</section>',
 
   '</div>',
@@ -469,7 +498,7 @@ th{font-size:11px;letter-spacing:.14em;color:#9c2b6b;font-weight:600}
     var fine = window.matchMedia && window.matchMedia("(hover:hover) and (pointer:fine)").matches;
     var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion:reduce)").matches;
     if(!fine || still) return;
-    var last = 0, n = 0, marks = ["✦","✧","⋆","✩"], tints = ["#ffd9ef","#ffe7bd","#fff","#e6dcff","#ff9ed6"];
+    var last = 0, n = 0, marks = ["✦","✧","⋆","✩"], tints = ["#ff2f8e","#d62a8e","#b41474","#ff5fa8","#e0187f"];
     document.addEventListener("pointermove", function(e){
       if(e.pointerType === "touch") return;
       var now = e.timeStamp || Date.now();
@@ -532,18 +561,17 @@ th{font-size:11px;letter-spacing:.14em;color:#9c2b6b;font-weight:600}
   });
 
   function checkWho(){
-    var note = $("note");
     draft.name = clean($("f-name").value);
     draft.alias = clean($("f-alias").value);
-    draft.email = clean($("f-email").value).toLowerCase();
     draft.instagram = handle($("f-ig").value);
     saveDraft();
-    if(!draft.name || !draft.alias || !draft.email || !draft.instagram){
-      note.className = "note bad";
-      note.textContent = "all four, please — the alias is what shows on screen.";
-      return false;
-    }
-    note.className = "note"; note.textContent = "";
+    var missing = 0;
+    [["f-name", draft.name], ["f-alias", draft.alias], ["f-ig", draft.instagram]].forEach(function(pair){
+      var el = $(pair[0]), empty = !pair[1];
+      el.classList.toggle("bad", empty);
+      if(empty){ missing++; }
+    });
+    if(missing){ $("f-name").parentNode.parentNode.querySelector("input.bad").focus(); return false; }
     return true;
   }
 
@@ -691,7 +719,10 @@ th{font-size:11px;letter-spacing:.14em;color:#9c2b6b;font-weight:600}
     el.value = draft[key] || "";
     el.addEventListener("input", function(){ draft[key] = el.value; saveDraft(); });
   }
-  bind("f-name", "name"); bind("f-alias", "alias"); bind("f-email", "email"); bind("f-ig", "instagram");
+  bind("f-name", "name"); bind("f-alias", "alias"); bind("f-ig", "instagram");
+  Array.prototype.forEach.call(document.querySelectorAll(".fields input"), function(el){
+    el.addEventListener("input", function(){ el.classList.remove("bad"); });
+  });
   bind("f-other", "styleOther");
 
   OPENS.forEach(function(o){
@@ -724,18 +755,18 @@ th{font-size:11px;letter-spacing:.14em;color:#9c2b6b;font-weight:600}
   });
 
   /* ---------- host view ---------- */
-  var HEAD = ["sent","name","nickname","email","instagram","craziest club experience",
+  var HEAD = ["sent","name","nickname","instagram","craziest club experience",
               "most memorable rave","style","other","party over"];
   function rows(){
     return state.responses.map(function(r){
-      return [r.at||"", clean(r.name), clean(r.alias), clean(r.email), clean(r.instagram),
+      return [r.at||"", clean(r.name), clean(r.alias), clean(r.instagram),
               clean(r.club), clean(r.rave), (r.styles||[]).join(" / "), clean(r.styleOther), clean(r.over)];
     });
   }
   function renderHost(){
     var t = $("hostTable"), html = "<tr>"+HEAD.map(function(h){ return "<th>"+esc(h)+"</th>"; }).join("")+"</tr>";
     rows().slice().reverse().forEach(function(r){
-      html += "<tr>"+r.map(function(c,i){ return '<td class="'+((i===5||i===6)?"wrap-cell":"")+'">'+esc(c)+"</td>"; }).join("")+"</tr>";
+      html += "<tr>"+r.map(function(c,i){ return '<td class="'+((i===4||i===5)?"wrap-cell":"")+'">'+esc(c)+"</td>"; }).join("")+"</tr>";
     });
     t.innerHTML = html;
   }
@@ -743,9 +774,10 @@ th{font-size:11px;letter-spacing:.14em;color:#9c2b6b;font-weight:600}
     function q(v){ return '"'+String(v).replace(/"/g,'""')+'"'; }
     return [HEAD.map(q).join(",")].concat(rows().map(function(r){ return r.map(q).join(","); })).join("\r\n");
   }
-  Array.prototype.forEach.call(document.querySelectorAll(".hostLink"), function(b){
-    b.addEventListener("click", function(){ $("sheet").hidden = false; $("hostCode").focus(); });
-  });
+  function openHost(){ $("sheet").hidden = false; $("hostCode").focus(); }
+  function checkHash(){ if((location.hash||"").toLowerCase() === "#host") openHost(); }
+  window.addEventListener("hashchange", checkHash);
+  checkHash();
   Array.prototype.forEach.call(document.querySelectorAll("[data-close]"), function(b){
     b.addEventListener("click", function(){ $("sheet").hidden = true; });
   });
@@ -789,7 +821,7 @@ th{font-size:11px;letter-spacing:.14em;color:#9c2b6b;font-weight:600}
       '<title>girls night out</title>\n'+
       '<link rel="preconnect" href="https://fonts.googleapis.com">\n'+
       '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'+
-      '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Chakra+Petch:wght@400;500;600&family=Outfit:wght@300;400;500;600&family=Rubik+Wet+Paint&display=swap">\n'+
+      '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Chakra+Petch:wght@400;500;600&family=Outfit:wght@300;400;500;600&family=Pirata+One&display=swap">\n'+
       '<style id="app-style">'+css+'<\/style>\n</head>\n<body>\n'+
       '<div id="root"><\/div>\n'+
       '<script id="state" type="application/json">'+data+'<\/script>\n'+
@@ -834,16 +866,16 @@ th{font-size:11px;letter-spacing:.14em;color:#9c2b6b;font-weight:600}
     var entry = {
       id: uid(),
       at: new Date().toISOString().slice(0,16).replace("T"," "),
-      name: draft.name, alias: draft.alias, email: draft.email, instagram: draft.instagram,
+      name: draft.name, alias: draft.alias, instagram: draft.instagram,
       club: clean(draft.club) || clean(draft.clubText),
       rave: clean(draft.rave) || clean(draft.raveText),
       styles: draft.styles.slice(),
       styleOther: clean(draft.styleOther),
       over: draft.over
     };
-    if(!entry.name || !entry.email){
+    if(!entry.name || !entry.alias){
       note.className = "note bad";
-      note.textContent = "your details are missing — go back to the first page.";
+      note.textContent = "your deets are missing — go back to the first page.";
       return;
     }
     var btn = $("finishBtn");
@@ -860,8 +892,6 @@ th{font-size:11px;letter-spacing:.14em;color:#9c2b6b;font-weight:600}
       go(names.indexOf("thanks"));
     });
   });
-
-  $("seeBtn").addEventListener("click", function(){ go(names.indexOf("club")); });
 
   /* ---------- boot ---------- */
   loadLocal();
