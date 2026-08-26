@@ -3,15 +3,15 @@
 a questionnaire about beauty, style and nightlife you can send around. you click through it a page at a time, and each
 page shows what everyone else said — under their alias, never their name:
 
-- **cover** — the title, "talk to me girl", and a note that answers are shown on screen
-  and stay anonymous
+- **cover** — the title, "talk to me girl", what the study is about, and a note that
+  answers are shown on screen and stay anonymous
 - **your deets** — first and last name, an alter ego (alias) and instagram. only the alias
   is ever shown on screen; empty fields get a dark pink border
 - **what's your craziest experience at a club?** — open ended. the ↑ button sends your
   answer into the pink sky where it joins the others as a floating bubble; a separate
   next page button moves you on
-- **what's the one song they must play?** — a word cloud; repeated songs grow and carry a
-  count, yours outlined in white
+- **what song do they NEED play?** — a neon word cloud; add as many songs as you like,
+  repeats grow and carry a count, yours glowing brighter
 - **what was your most memorable rave experience?** — open ended, its own page of bubbles
 - **how would you describe your style?** — y2k, streetwear, baddie, girly, alt,
   clean girl, rave bae, disco, glam, other. the number on the right is how many people
@@ -19,7 +19,7 @@ page shows what everyone else said — under their alias, never their name:
 - **last question — when is the party over?** — one pick from six
 - **thank you** — "i may be in touch to chat further"
 
-the title lettering is gothic chrome, no outline. the background carries
+the title lettering is gothic chrome, no outline. each question page shows how far along you are (1/5 … 5/5). the background carries
 drifting pastel clouds, twinkling sparkles, and a trail of hot pink stars that follows the
 cursor. answers are held on the device while you click through and saved once, on finish,
 so nothing reloads mid-flow. everything is lowercase on purpose.
