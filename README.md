@@ -51,6 +51,10 @@ the page tries three things, in this order:
    `/exec` url it gives you.
 4. put that url in the `ENDPOINT` line near the top of the `<script>` in `index.html`.
 
+google will warn that the app "isn't verified" — that's normal for a personal script and
+names you as the developer. advanced → go to (unsafe) → allow. the people answering the
+questionnaire never see any of this; they never touch google at all.
+
 the script keeps two halves apart on purpose: `doPost` writes the full row to your sheet
 (name and instagram included), `doGet` hands back only the public fields — alias, answers,
 styles — so a visitor's browser never receives anyone's real name or instagram. to see who

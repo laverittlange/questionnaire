@@ -292,8 +292,12 @@ th{font-size:11px;letter-spacing:.14em;color:#9c2b6b;font-weight:600}
 
   /* ---------- config you can change ---------- */
   var HOST_CODE = "golden";   // passcode for the host view (who answered)
-  var SHARE_URL = "https://claude.ai/code/artifact/1c97f3c4-c612-4580-af34-d622d904f186";  // the link people share
-  var ENDPOINT  = "";         // optional: POST url (google apps script / formspree) for a self-hosted copy
+  // the link on the thanks page — the artifact when it's running inside claude,
+  // otherwise wherever this copy is actually hosted
+  var SHARE_URL = (window.claude && window.claude.use)
+    ? "https://claude.ai/code/artifact/1c97f3c4-c612-4580-af34-d622d904f186"
+    : location.origin + location.pathname;
+  var ENDPOINT  = "https://script.google.com/macros/s/AKfycbzPDANU6tWJiX-DjhvQOIR143Cztw3XSoI3ThAb7BjCAuc0ylzo0ZpWWXbuYk3Tetd05A/exec";  // the google sheet
   /* ------------------------------------------ */
 
   var STYLES = [
