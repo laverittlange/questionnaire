@@ -74,7 +74,7 @@ body{
 /* ---------- app frame ---------- */
 .app{position:fixed;inset:0;height:100dvh;display:flex;flex-direction:column;overflow:hidden}
 .topbar{flex:none;height:60px;display:flex;align-items:center;justify-content:space-between;
-  padding:0 clamp(14px,4vw,28px);gap:12px}
+  padding:0 clamp(12px,4vw,28px);gap:12px;overflow:hidden}
 .topbar[hidden]{display:none}
 .markSvg{height:42px;width:auto;display:block}
 .backBtn{border:none;background:rgba(255,255,255,.6);width:34px;height:34px;border-radius:50%;cursor:pointer;
@@ -90,7 +90,7 @@ body{
 .dot.on{background:linear-gradient(150deg,#ff5fa8,#b06bf0);width:22px;border-radius:999px}
 .dot.done{background:rgba(255,95,168,.55)}
 
-.pages{position:relative;flex:1;min-height:0}
+.pages{position:relative;flex:1;min-height:0;overflow:hidden}
 .page{position:absolute;inset:0;display:none;flex-direction:column;padding:0 clamp(14px,4vw,28px) clamp(14px,3vw,22px)}
 .page.on{display:flex;animation:pagein .42s cubic-bezier(.2,.8,.2,1)}
 .page[data-p="thanks"].on{animation:fadein .5s ease}
@@ -102,14 +102,24 @@ body.noanim .page.on{animation:none}
 .foot .pill{width:100%;max-width:620px}
 .footrow{width:100%;max-width:620px;display:flex;align-items:center;justify-content:space-between;gap:12px}
 .footrow .hint{text-align:left;flex:1}
-.footline{width:100%;max-width:760px;display:flex;align-items:flex-end;gap:12px}
-.footline .pill{flex:1;min-width:0;max-width:none}
-.footline .nextp{margin-bottom:2px}
-.foot .footline + .footrow{max-width:760px}
+.footline{width:100%;display:grid;grid-template-columns:1fr auto;align-items:end;gap:12px}
+.footline .pill{width:100%;max-width:620px;justify-self:center;min-width:0}
+.footline .nextp{margin-bottom:6px}
+.foot .footline + .footrow{max-width:620px}
 @media (max-width:620px){
   .footline{gap:8px}
-  .footline .nextp{padding:12px 14px;font-size:16px}
+  .footline .nextp{padding:9px 13px;font-size:14px}
   .post{width:44px;height:44px;font-size:18px}
+  .topbar{gap:8px}
+  .markSvg{height:28px}
+  .dots{gap:5px}
+  .dot{width:6px;height:6px}
+  .dot.on{width:16px}
+  .prog{min-width:28px;font-size:11px;letter-spacing:.1em}
+  .dotwrap{gap:8px}
+}
+@media (max-width:430px){
+  .dots{display:none}
 }
 
 .qhead{flex:none;text-align:center;display:flex;flex-direction:column;gap:6px;padding:6px 0 2px}
@@ -145,10 +155,10 @@ body.noanim .page.on{animation:none}
   box-shadow:0 8px 18px rgba(140,50,105,.16);transition:transform .16s,background .16s,color .16s}
 .post:hover{transform:scale(1.06);background:#fff}
 .post.done{background:linear-gradient(180deg,#fffbe6,#f2cf72 45%,#d8a13c);color:#6d4410;border-color:#fff}
-.nextp{flex:none;border:none;cursor:pointer;font-family:"Bagel Fat One",cursive;font-size:19px;color:#41303c;
-  padding:12px 28px;border-radius:999px;
+.nextp{flex:none;border:none;cursor:pointer;font-family:"Bagel Fat One",cursive;font-size:15px;color:#41303c;
+  padding:9px 18px;border-radius:999px;
   background:linear-gradient(180deg,#ffffff 0%,#f2f5f9 22%,#cdd7e2 46%,#93a2b4 64%,#c9d4df 82%,#eef3f8 100%);
-  box-shadow:0 12px 26px rgba(96,110,130,.32), inset 0 3px 5px rgba(255,255,255,.98), inset 0 -5px 10px rgba(105,120,140,.42);
+  box-shadow:0 8px 18px rgba(96,110,130,.28), inset 0 2px 4px rgba(255,255,255,.98), inset 0 -4px 8px rgba(105,120,140,.42);
   text-shadow:0 1px 0 rgba(255,255,255,.9);transition:transform .16s,filter .16s}
 .nextp:hover{transform:translateY(-2px) scale(1.02)}
 .nextp:disabled{opacity:.6;cursor:wait}
@@ -437,10 +447,11 @@ th{font-size:11px;letter-spacing:.14em;color:#9c2b6b;font-weight:600}
         '<div class="footline">',
           '<div class="pill">',
             '<input id="f-other" maxlength="40" placeholder="other: say it your way" autocomplete="off" aria-label="other style">',
+            '<button class="post" id="post-other" aria-label="send your style">↑</button>',
           '</div>',
           '<button class="nextp" data-next>next page →</button>',
         '</div>',
-        '<div class="footrow"><p class="hint">pick as many as fit</p></div>',
+        '<div class="footrow"><p class="hint" id="hint-other">pick as many as fit</p></div>',
       '</div>',
     '</section>',
 
@@ -587,6 +598,8 @@ th{font-size:11px;letter-spacing:.14em;color:#9c2b6b;font-weight:600}
     page = i;
     pages.forEach(function(p,j){ p.classList.toggle("on", j === i); });
     if(quiet) document.body.classList.add("noanim");
+    var app = document.querySelector(".app");
+    if(app && app.scrollLeft) app.scrollLeft = 0;
     $("topbar").hidden = (i === 0);
     $("back").disabled = (i <= 1 || names[i] === "thanks");
     Array.prototype.forEach.call(dotBox.children, function(d){
@@ -861,9 +874,23 @@ th{font-size:11px;letter-spacing:.14em;color:#9c2b6b;font-weight:600}
     input.addEventListener("keydown", function(e){ if(e.key === "Enter"){ e.preventDefault(); postSong(); } });
   })();
 
-  $("f-other").addEventListener("keydown", function(e){ if(e.key === "Enter"){ e.preventDefault(); next(); } });
+  (function(){
+    var input = $("f-other"), btn = $("post-other"), hint = $("hint-other");
+    function postOther(){
+      var v = clean(input.value);
+      if(!v){ input.focus(); return; }
+      draft.styleOther = v; saveDraft();
+      btn.classList.add("done"); btn.textContent = "✦";
+      hint.className = "hint on";
+      hint.textContent = "sent ✦";
+    }
+    btn.addEventListener("click", postOther);
+    input.addEventListener("keydown", function(e){ if(e.key === "Enter"){ e.preventDefault(); postOther(); } });
+  })();
+
+  // enter never turns the page — it only enters what you typed
   Array.prototype.forEach.call(document.querySelectorAll(".fields input"), function(el){
-    el.addEventListener("keydown", function(e){ if(e.key === "Enter" && names[page] === "who"){ e.preventDefault(); next(); } });
+    el.addEventListener("keydown", function(e){ if(e.key === "Enter") e.preventDefault(); });
   });
 
   /* ---------- host view ---------- */
