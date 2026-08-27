@@ -10,6 +10,9 @@
 <style id="app-style">
 :root{
   --nextw:132px;
+  /* how far past the box the next page button drifts — grows with the window,
+     but always leaves a healthy margin so it never lands in the corner */
+  --nextgap:clamp(0px, calc((50vw - 482px) * 0.45), 130px);
   --candy:#f6cfe4; --lilac:#c9b6f7; --peach:#ffd7ae;
   --pink:#ff2f8e; --plum:#2b0a24; --plum-soft:#6b3a5c;
   --gold-1:#fffbe6; --gold-2:#f2cf72; --gold-3:#d8a13c; --gold-4:#8c5a17;
@@ -111,8 +114,9 @@ body.noanim .page.on{animation:none}
 .footline .nextp{position:absolute;right:max(0px,calc(50% - 310px));bottom:0;margin:0}
 .foot .footline + .footrow{max-width:620px;min-height:42px;align-items:center;padding-right:138px}
 @media (min-width:960px){
-  .footline::before{content:"";flex:none;width:var(--nextw)}
-  .footline .nextp{position:static;flex:none;width:var(--nextw);margin-bottom:6px}
+  /* the spacer mirrors button + drift, so the box stays centred as the button moves out */
+  .footline::before{content:"";flex:none;width:calc(var(--nextw) + var(--nextgap))}
+  .footline .nextp{position:static;flex:none;width:var(--nextw);margin:0 0 6px var(--nextgap)}
   .foot .footline + .footrow{padding-right:0;min-height:0}
 }
 @media (max-width:620px){
