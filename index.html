@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Chakra+Petch:wght@400;500;600&family=Outfit:wght@300;400;500;600&family=Pirata+One&display=swap">
 <style id="app-style">
 :root{
+  --nextw:132px;
   --candy:#f6cfe4; --lilac:#c9b6f7; --peach:#ffd7ae;
   --pink:#ff2f8e; --plum:#2b0a24; --plum-soft:#6b3a5c;
   --gold-1:#fffbe6; --gold-2:#f2cf72; --gold-3:#d8a13c; --gold-4:#8c5a17;
@@ -98,17 +99,26 @@ body.noanim .page.on{animation:none}
 @keyframes fadein{from{opacity:0}to{opacity:1}}
 @keyframes pagein{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 .stage{flex:1;min-height:0;display:flex;flex-direction:column;gap:12px;overflow-y:auto;overflow-x:hidden}
-.foot{flex:none;padding-top:12px;display:flex;flex-direction:column;gap:10px;align-items:center}
+.foot{flex:none;position:relative;padding-top:12px;display:flex;flex-direction:column;gap:10px;align-items:center}
 .foot .pill{width:100%;max-width:620px}
 .footrow{width:100%;max-width:620px;display:flex;align-items:center;justify-content:space-between;gap:12px}
 .footrow .hint{text-align:left;flex:1}
-.footline{width:100%;display:grid;grid-template-columns:1fr auto;align-items:end;gap:12px}
-.footline .pill{width:100%;max-width:620px;justify-self:center;min-width:0}
-.footline .nextp{margin-bottom:6px}
-.foot .footline + .footrow{max-width:620px}
+/* the box is always centred under the question. when there's room beside it the
+   next page button tucks in to its right; when there isn't, it drops to the
+   hint line so the box keeps its full width. */
+.footline{width:100%;display:flex;justify-content:center;align-items:flex-end;gap:12px}
+.footline .pill{width:100%;max-width:620px;min-width:0}
+.footline .nextp{position:absolute;right:max(0px,calc(50% - 310px));bottom:0;margin:0}
+.foot .footline + .footrow{max-width:620px;min-height:42px;align-items:center;padding-right:138px}
+@media (min-width:960px){
+  .footline::before{content:"";flex:none;width:var(--nextw)}
+  .footline .nextp{position:static;flex:none;width:var(--nextw);margin-bottom:6px}
+  .foot .footline + .footrow{padding-right:0;min-height:0}
+}
 @media (max-width:620px){
   .footline{gap:8px}
   .footline .nextp{padding:9px 13px;font-size:14px}
+  .foot .footline + .footrow{padding-right:118px}
   .post{width:44px;height:44px;font-size:18px}
   .topbar{gap:8px}
   .markSvg{height:28px}
@@ -155,7 +165,7 @@ body.noanim .page.on{animation:none}
   box-shadow:0 8px 18px rgba(140,50,105,.16);transition:transform .16s,background .16s,color .16s}
 .post:hover{transform:scale(1.06);background:#fff}
 .post.done{background:linear-gradient(180deg,#fffbe6,#f2cf72 45%,#d8a13c);color:#6d4410;border-color:#fff}
-.nextp{flex:none;border:none;cursor:pointer;font-family:"Bagel Fat One",cursive;font-size:15px;color:#41303c;
+.nextp{flex:none;border:none;cursor:pointer;white-space:nowrap;text-align:center;font-family:"Bagel Fat One",cursive;font-size:15px;color:#41303c;
   padding:9px 18px;border-radius:999px;
   background:linear-gradient(180deg,#ffffff 0%,#f2f5f9 22%,#cdd7e2 46%,#93a2b4 64%,#c9d4df 82%,#eef3f8 100%);
   box-shadow:0 8px 18px rgba(96,110,130,.28), inset 0 2px 4px rgba(255,255,255,.98), inset 0 -4px 8px rgba(105,120,140,.42);
