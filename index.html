@@ -102,6 +102,15 @@ body.noanim .page.on{animation:none}
 .foot .pill{width:100%;max-width:620px}
 .footrow{width:100%;max-width:620px;display:flex;align-items:center;justify-content:space-between;gap:12px}
 .footrow .hint{text-align:left;flex:1}
+.footline{width:100%;max-width:760px;display:flex;align-items:flex-end;gap:12px}
+.footline .pill{flex:1;min-width:0;max-width:none}
+.footline .nextp{margin-bottom:2px}
+.foot .footline + .footrow{max-width:760px}
+@media (max-width:620px){
+  .footline{gap:8px}
+  .footline .nextp{padding:12px 14px;font-size:16px}
+  .post{width:44px;height:44px;font-size:18px}
+}
 
 .qhead{flex:none;text-align:center;display:flex;flex-direction:column;gap:6px;padding:6px 0 2px}
 .q{margin:0;font-weight:600;font-size:clamp(21px,4.6vw,30px);line-height:1.2;text-wrap:balance;
@@ -226,6 +235,11 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 .thanksSvg{width:100%;max-width:520px;height:auto}
 .thanks p{margin:0;font-size:16px;line-height:1.55;color:var(--plum-soft)}
 .thanks .strong{color:#7a2059;font-size:18px}
+.share{display:flex;flex-direction:column;align-items:center;gap:8px;width:100%}
+.share p{margin:0}
+.sharelink{font-size:14px;color:#a3106a;word-break:break-all;line-height:1.4;
+  text-decoration:underline;text-underline-offset:3px}
+.sharelink:hover{color:var(--pink)}
 
 /* ---------- host ---------- */
 .hostbar{flex:none;text-align:center;padding-top:6px}
@@ -258,6 +272,7 @@ th{font-size:11px;letter-spacing:.14em;color:#9c2b6b;font-weight:600}
 
   /* ---------- config you can change ---------- */
   var HOST_CODE = "golden";   // passcode for the host view (who answered)
+  var SHARE_URL = "https://claude.ai/code/artifact/1c97f3c4-c612-4580-af34-d622d904f186";  // the link people share
   var ENDPOINT  = "";         // optional: POST url (google apps script / formspree) for a self-hosted copy
   /* ------------------------------------------ */
 
@@ -338,13 +353,15 @@ th{font-size:11px;letter-spacing:.14em;color:#9c2b6b;font-weight:600}
       '<div class="qhead"><h2 class="q">'+o.q+'</h2></div>'+
       '<div class="stage"><div class="field" id="field-'+o.key+'"></div></div>'+
       '<div class="foot">'+
-        '<div class="pill tall">'+
-          '<textarea id="in-'+o.key+'" rows="2" maxlength="400" placeholder="set the scene…" aria-label="your answer"></textarea>'+
-          '<button class="post" data-post="'+o.key+'" aria-label="send response">↑</button>'+
+        '<div class="footline">'+
+          '<div class="pill tall">'+
+            '<textarea id="in-'+o.key+'" rows="2" maxlength="400" placeholder="set the scene…" aria-label="your answer"></textarea>'+
+            '<button class="post" data-post="'+o.key+'" aria-label="send response">↑</button>'+
+          '</div>'+
+          '<button class="nextp" data-next>next page →</button>'+
         '</div>'+
         '<div class="footrow">'+
           '<p class="hint" id="hint-'+o.key+'">send it into the pink sky</p>'+
-          '<button class="nextp" data-next>next page →</button>'+
         '</div>'+
       '</div>'+
     '</section>';
@@ -386,7 +403,7 @@ th{font-size:11px;letter-spacing:.14em;color:#9c2b6b;font-weight:600}
           '<label>name<input id="f-name" autocomplete="name" placeholder="first and last"></label>',
           '<label>your alter ego (alias)<input id="f-alias" autocomplete="off" placeholder="the name that appears on screen"></label>',
           '<label>instagram<input id="f-ig" autocomplete="off" placeholder="@yourhandle"></label>',
-          '<p class="privacy">your instagram won’t be shown publicly — only your nickname.</p>',
+          '<p class="privacy">your name and instagram won’t be shown publicly — only your alias.</p>',
         '</div>',
       '</div>',
       '<div class="foot">',
@@ -397,15 +414,17 @@ th{font-size:11px;letter-spacing:.14em;color:#9c2b6b;font-weight:600}
     openPage(OPENS[0]),
 
     '<section class="page" data-p="song">',
-      '<div class="qhead"><h2 class="q">what song do they <span class="shout">need</span> play?</h2></div>',
+      '<div class="qhead"><h2 class="q">what song do they <span class="shout">need</span> to play?</h2></div>',
       '<div class="stage"><div class="cloud" id="cloud-song"></div></div>',
       '<div class="foot">',
-        '<div class="pill">',
-          '<input id="in-song" maxlength="60" placeholder="song name" autocomplete="off" aria-label="your song">',
-          '<button class="post" id="post-song" aria-label="send song">↑</button>',
+        '<div class="footline">',
+          '<div class="pill">',
+            '<input id="in-song" maxlength="60" placeholder="song name" autocomplete="off" aria-label="your song">',
+            '<button class="post" id="post-song" aria-label="send song">↑</button>',
+          '</div>',
+          '<button class="nextp" data-next>next page →</button>',
         '</div>',
-        '<div class="footrow"><p class="hint" id="hint-song">add as many as you want</p>',
-        '<button class="nextp" data-next>next page →</button></div>',
+        '<div class="footrow"><p class="hint" id="hint-song">add as many as you want</p></div>',
       '</div>',
     '</section>',
 
@@ -415,11 +434,13 @@ th{font-size:11px;letter-spacing:.14em;color:#9c2b6b;font-weight:600}
       '<div class="qhead"><h2 class="q">how would you describe your style?</h2></div>',
       '<div class="stage"><div class="rows" id="rows-style"></div></div>',
       '<div class="foot">',
-        '<div class="pill">',
-          '<input id="f-other" maxlength="40" placeholder="other: say it your way" autocomplete="off" aria-label="other style">',
+        '<div class="footline">',
+          '<div class="pill">',
+            '<input id="f-other" maxlength="40" placeholder="other: say it your way" autocomplete="off" aria-label="other style">',
+          '</div>',
+          '<button class="nextp" data-next>next page →</button>',
         '</div>',
-        '<div class="footrow"><p class="hint">pick as many as fit</p>',
-        '<button class="nextp" data-next>next page →</button></div>',
+        '<div class="footrow"><p class="hint">pick as many as fit</p></div>',
       '</div>',
     '</section>',
 
@@ -438,6 +459,11 @@ th{font-size:11px;letter-spacing:.14em;color:#9c2b6b;font-weight:600}
           chromeSvg("k", "you’re in", 620, 128, 152),
         '</svg>',
         '<p class="strong" id="thanksLine">thank you — i may be in touch to chat further</p>',
+        '<div class="share">',
+          '<p class="hint">tell all your friends:</p>',
+          '<a class="sharelink" id="shareLink" href="'+SHARE_URL+'" target="_blank" rel="noopener">'+SHARE_URL+'</a>',
+          '<p><button type="button" class="mini" id="copyLink">copy link</button></p>',
+        '</div>',
         '<p id="thanksSub"></p>',
       '</div></div>',
       '<div class="foot"></div>',
@@ -807,14 +833,10 @@ th{font-size:11px;letter-spacing:.14em;color:#9c2b6b;font-weight:600}
     function postIt(){
       var v = clean(ta.value);
       if(!v) { ta.focus(); return; }
-      var again = !!clean(draft[o.key]);
       draft[o.key] = v; saveDraft();
       renderBubbles(o.key); layoutBubbles(o.key);
       var btn = pages[names.indexOf(o.key)].querySelector(".post");
       btn.classList.add("done"); btn.textContent = "✦";
-      var hint = $("hint-"+o.key);
-      hint.className = "hint on";
-      hint.textContent = again ? "updated ✦ it’s up there" : "that’s yours, up there ✦";
     }
     pages[names.indexOf(o.key)].querySelector(".post").addEventListener("click", postIt);
     ta.addEventListener("keydown", function(e){
@@ -828,13 +850,11 @@ th{font-size:11px;letter-spacing:.14em;color:#9c2b6b;font-weight:600}
     function postSong(){
       var v = clean(input.value);
       if(!v){ input.focus(); return; }
-      var dupe = draft.songs.some(function(t){ return t.toLowerCase() === v.toLowerCase(); });
-      if(!dupe) draft.songs.push(v);
+      if(!draft.songs.some(function(t){ return t.toLowerCase() === v.toLowerCase(); })) draft.songs.push(v);
       input.value = ""; draft.songText = ""; saveDraft();
       renderCloud();
       hint.className = "hint on";
-      hint.textContent = dupe ? "already on your list ✦"
-        : draft.songs.length + (draft.songs.length === 1 ? " song added ✦ add more" : " songs added ✦ add more");
+      hint.textContent = draft.songs.length + (draft.songs.length === 1 ? " song added ✦ add more" : " songs added ✦ add more");
       input.focus();
     }
     btn.addEventListener("click", postSong);
@@ -898,6 +918,15 @@ th{font-size:11px;letter-spacing:.14em;color:#9c2b6b;font-weight:600}
       a.download = name; document.body.appendChild(a); a.click(); a.remove();
     }catch(e){}
   }
+  $("copyLink").addEventListener("click", function(){
+    var b = $("copyLink");
+    try{
+      navigator.clipboard.writeText(SHARE_URL);
+      b.textContent = "copied ✦";
+      setTimeout(function(){ b.textContent = "copy link"; }, 1800);
+    }catch(e){ b.textContent = "couldn’t copy"; }
+  });
+
   $("copyBtn").addEventListener("click", function(){
     var b = $("copyBtn");
     try{ navigator.clipboard.writeText(csv()); b.textContent = "copied ✦"; setTimeout(function(){ b.textContent = "copy csv"; }, 1800); }

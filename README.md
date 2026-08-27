@@ -8,16 +8,16 @@ page shows what everyone else said — under their alias, never their name:
 - **your deets** — first and last name, an alter ego (alias) and instagram. only the alias
   is ever shown on screen; empty fields get a dark pink border
 - **what's your craziest experience at a club?** — open ended. the ↑ button sends your
-  answer into the pink sky where it joins the others as a floating bubble; a separate
-  next page button moves you on
-- **what song do they NEED play?** — a neon word cloud; add as many songs as you like,
+  answer into the pink sky where it joins the others as a floating bubble; **next page**
+  sits to the right of the field, out of the way of typing
+- **what song do they NEED to play?** — a neon word cloud; add as many songs as you like,
   repeats grow and carry a count, yours glowing brighter
 - **what was your most memorable rave experience?** — open ended, its own page of bubbles
 - **how would you describe your style?** — y2k, streetwear, baddie, girly, alt,
   clean girl, rave bae, disco, glam, other. the number on the right is how many people
   said it
 - **last question — when is the party over?** — one pick from six
-- **thank you** — "i may be in touch to chat further"
+- **thank you** — "i may be in touch to chat further", with the link to share on
 
 the title lettering is gothic chrome, no outline. each question page shows how far along you are (1/5 … 5/5). the background carries
 drifting pastel clouds, twinkling sparkles, and a trail of hot pink stars that follows the
