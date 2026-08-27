@@ -34,28 +34,36 @@ the page tries three things, in this order:
    an *editable* link for their answer to save; a view-only link shows them the results but
    can't record theirs.
 2. **your own endpoint** — set `ENDPOINT` at the top of the `<script>` in `index.html` to a
-   url that accepts a `POST` with a json body (a google apps script web app, formspree, etc).
-   each answer is posted there as it's sent. use this if you host the file yourself, e.g. on
-   github pages.
+   google apps script web app url. each answer is `POST`ed there as it's sent, and on load
+   the page `GET`s everyone's answers back so the bubbles and the cloud fill in for every
+   visitor. use this if you host the file yourself, e.g. on github pages.
 3. **this browser only** — with neither of the above, answers stay in the visitor's own
    browser and the page says so. fine for trying it out, useless for collecting.
 
 ### hooking up a google sheet (option 2)
 
-1. in a google sheet: extensions → apps script, paste:
+`apps-script.gs` in this repo is the whole thing, ready to paste.
 
-   ```js
-   function doPost(e) {
-     var r = JSON.parse(e.postData.contents);
-     SpreadsheetApp.getActiveSheet().appendRow([
-       r.at, r.name, r.email, r.instagram, r.word, r.story,
-       (r.styles || []).join(' / '), r.styleOther
-     ]);
-     return ContentService.createTextOutput('ok');
-   }
-   ```
-2. deploy → new deployment → web app → execute as *me*, access *anyone*.
-3. copy the web app url into `ENDPOINT` in `index.html`.
+1. make a new google sheet.
+2. extensions → apps script. delete whatever is in the editor, paste the contents of
+   `apps-script.gs`, save.
+3. deploy → new deployment → web app → execute as **me**, access **anyone**. copy the
+   `/exec` url it gives you.
+4. put that url in the `ENDPOINT` line near the top of the `<script>` in `index.html`.
+
+the script keeps two halves apart on purpose: `doPost` writes the full row to your sheet
+(name and instagram included), `doGet` hands back only the public fields — alias, answers,
+styles — so a visitor's browser never receives anyone's real name or instagram. to see who
+answered, open the sheet.
+
+### hosting it on github pages
+
+the repo is public and `index.html` sits at the root, so: settings → pages → source
+*deploy from a branch* → pick this repo's default branch, folder `/ (root)` → save. a
+minute later it's at `https://<user>.github.io/questionnaire/`.
+
+pages is a plain file host with no backend, so option 1 above does not work there — wire up
+option 2 first, or answers will go nowhere.
 
 ## host view
 

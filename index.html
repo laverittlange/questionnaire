@@ -987,6 +987,28 @@ th{font-size:11px;letter-spacing:.14em;color:#9c2b6b;font-weight:600}
       mine.forEach(function(r){ if(r && r.id && !have[r.id]) state.responses.push(r); });
     }catch(e){}
   }
+  function loadEndpoint(){
+    if(!ENDPOINT || usingArtifact) return Promise.resolve(false);
+    return fetch(ENDPOINT, {method:"GET"}).then(function(res){
+      return res.json();
+    }).then(function(rows){
+      if(!rows || !rows.length) return false;
+      var have = {};
+      state.responses.forEach(function(r){ have[r.id] = 1; });
+      rows.forEach(function(r){
+        if(!r || !r.id || have[r.id]) return;
+        if(!Array.isArray(r.songs)) r.songs = [];
+        if(!Array.isArray(r.styles)) r.styles = [];
+        state.responses.push(r);
+      });
+      return true;
+    }).catch(function(){ return false; });
+  }
+  function repaintAll(){
+    OPENS.forEach(function(o){ renderBubbles(o.key); });
+    renderCloud();
+    renderRows("style"); renderRows("over");
+  }
   function postEndpoint(entry){
     if(!ENDPOINT) return;
     try{
@@ -1061,8 +1083,10 @@ th{font-size:11px;letter-spacing:.14em;color:#9c2b6b;font-weight:600}
   if(window.claude && typeof claude.use === "function"){
     claude.use("artifact").then(function(ns){
       if(ns){ artifactNs = ns; usingArtifact = true; }
-      else { loadLocal(); renderRows("style"); renderRows("over"); }
+      else { loadLocal(); renderRows("style"); renderRows("over"); loadEndpoint().then(function(got){ if(got) repaintAll(); }); }
     }).catch(function(){});
+  } else {
+    loadEndpoint().then(function(got){ if(got) repaintAll(); });
   }
 })();
 </script>
